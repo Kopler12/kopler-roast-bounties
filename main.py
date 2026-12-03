@@ -22,7 +22,9 @@ MAX_CHARS = 200  # the gate: /output/entry.txt must be 1 to 200 characters
 
 
 def main() -> None:
-    line = ENTRY.replace("\n", " ").strip()
+    # Collapse any accidental double spaces so the gate counts the line
+    # exactly as the judge will read it: one sentence, single-spaced.
+    line = " ".join(ENTRY.split())
     assert 1 <= len(line) <= MAX_CHARS, f"entry is {len(line)} characters"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
